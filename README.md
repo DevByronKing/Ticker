@@ -1,4 +1,4 @@
-# 📊 SITEC - Painel de Produtividade (Ticker)
+# 📊- Painel de Produtividade (Ticker)
 
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://reactjs.org/)
