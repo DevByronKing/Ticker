@@ -10,7 +10,8 @@ import {
     LogIn, LogOut, Clock, User, Briefcase, RefreshCcw, Loader2, CheckCircle,
     AlertTriangle, XCircle, Pause, Mail, Users, FileText, Edit,
     Trash2, X, File, Send, Search, Plus, Home, MessageSquare, Sun, Moon,
-    Calendar, Bell, Eye, BellRing, Edit3, Wrench, Camera, Lock, Settings, UserCircle // <-- Ícone de Edição adicionado
+    Calendar, Bell, Eye, BellRing, Edit3, Wrench, Camera, Lock, Settings, UserCircle,
+    Sparkles, GraduationCap, ShieldCheck
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import 'jspdf-autotable';
@@ -145,20 +146,166 @@ const ThemeProvider = ({ children }) => {
     );
 };
 
+// --- CONSTANTES E MOCK DATA PARA O MODO DEMONSTRAÇÃO ---
+const createPastDateTimestamp = (daysAgo, hours, minutes) => {
+    const d = new Date();
+    d.setDate(d.getDate() - daysAgo);
+    d.setHours(hours, minutes, 0, 0);
+    return Timestamp.fromDate(d);
+};
+
+const DEMO_UNIDADES = {
+    'unidade-adm-01': { id: 'unidade-adm-01', name: 'Secretaria de Educação - Sede Central' },
+    'unidade-esc-01': { id: 'unidade-esc-01', name: 'Escola Municipal Prof. Paulo Freire' },
+    'unidade-esc-02': { id: 'unidade-esc-02', name: 'Escola Municipal Monteiro Lobato' },
+};
+
+const DEMO_USERS_MAP = {
+    servidor: {
+        uid: 'demo-servidor',
+        id: 'demo-servidor',
+        nome: 'João da Silva',
+        email: 'joao.servidor@sitec.gov.br',
+        matricula: 'SRV-1024',
+        role: 'servidor',
+        cargo: 'Assistente Administrativo',
+        unidadeId: 'unidade-adm-01',
+        isDemo: true,
+        photoURL: null
+    },
+    estagiario: {
+        uid: 'demo-estagiario',
+        id: 'demo-estagiario',
+        nome: 'Lucas Oliveira',
+        email: 'lucas.estagiario@sitec.gov.br',
+        matricula: 'EST-2048',
+        role: 'estagiario',
+        cargo: 'Estagiário de TI',
+        unidadeId: 'unidade-adm-01',
+        isDemo: true,
+        photoURL: null
+    },
+    gestor: {
+        uid: 'demo-gestor',
+        id: 'demo-gestor',
+        nome: 'Maria Santos',
+        email: 'maria.gestora@sitec.gov.br',
+        matricula: 'GST-3096',
+        role: 'gestor',
+        cargo: 'Chefe de Departamento',
+        unidadeId: 'unidade-adm-01',
+        isDemo: true,
+        photoURL: null
+    },
+    rh: {
+        uid: 'demo-rh',
+        id: 'demo-rh',
+        nome: 'Carlos Souza',
+        email: 'carlos.rh@sitec.gov.br',
+        matricula: 'RH-4096',
+        role: 'rh',
+        cargo: 'Analista de Recursos Humanos',
+        unidadeId: 'unidade-adm-01',
+        isDemo: true,
+        photoURL: null
+    }
+};
+
+const getInitialDemoPoints = () => ({
+    'demo-servidor': [
+        { id: 'pt-srv-today-1', userId: 'demo-servidor', timestamp: createPastDateTimestamp(0, 8, 0), tipo: 'entrada', observacao: null, unidadeId: 'unidade-adm-01' },
+        { id: 'pt-srv-today-2', userId: 'demo-servidor', timestamp: createPastDateTimestamp(0, 12, 0), tipo: 'pausa', observacao: null, unidadeId: 'unidade-adm-01' },
+        { id: 'pt-srv-today-3', userId: 'demo-servidor', timestamp: createPastDateTimestamp(0, 13, 0), tipo: 'volta', observacao: null, unidadeId: 'unidade-adm-01' },
+        { id: 'pt-srv-yest-1', userId: 'demo-servidor', timestamp: createPastDateTimestamp(1, 8, 0), tipo: 'entrada', observacao: null, unidadeId: 'unidade-adm-01' },
+        { id: 'pt-srv-yest-2', userId: 'demo-servidor', timestamp: createPastDateTimestamp(1, 12, 0), tipo: 'pausa', observacao: null, unidadeId: 'unidade-adm-01' },
+        { id: 'pt-srv-yest-3', userId: 'demo-servidor', timestamp: createPastDateTimestamp(1, 13, 0), tipo: 'volta', observacao: null, unidadeId: 'unidade-adm-01' },
+        { id: 'pt-srv-yest-4', userId: 'demo-servidor', timestamp: createPastDateTimestamp(1, 17, 0), tipo: 'saida', observacao: 'Fechamento do expediente', unidadeId: 'unidade-adm-01' },
+        { id: 'pt-srv-prev-1', userId: 'demo-servidor', timestamp: createPastDateTimestamp(2, 7, 55), tipo: 'entrada', observacao: null, unidadeId: 'unidade-adm-01' },
+        { id: 'pt-srv-prev-2', userId: 'demo-servidor', timestamp: createPastDateTimestamp(2, 17, 5), tipo: 'saida', observacao: null, unidadeId: 'unidade-adm-01' },
+    ],
+    'demo-estagiario': [
+        { id: 'pt-est-today-1', userId: 'demo-estagiario', timestamp: createPastDateTimestamp(0, 8, 30), tipo: 'entrada', observacao: null, unidadeId: 'unidade-adm-01' },
+        { id: 'pt-est-yest-1', userId: 'demo-estagiario', timestamp: createPastDateTimestamp(1, 8, 30), tipo: 'entrada', observacao: null, unidadeId: 'unidade-adm-01' },
+        { id: 'pt-est-yest-2', userId: 'demo-estagiario', timestamp: createPastDateTimestamp(1, 12, 30), tipo: 'saida', observacao: 'Turno de 4h concluído', unidadeId: 'unidade-adm-01' },
+        { id: 'pt-est-prev-1', userId: 'demo-estagiario', timestamp: createPastDateTimestamp(2, 8, 30), tipo: 'entrada', observacao: null, unidadeId: 'unidade-adm-01' },
+        { id: 'pt-est-prev-2', userId: 'demo-estagiario', timestamp: createPastDateTimestamp(2, 12, 30), tipo: 'saida', observacao: null, unidadeId: 'unidade-adm-01' },
+    ]
+});
+
+const getInitialDemoSolicitacoes = () => [
+    {
+        id: 'sol-demo-1',
+        requesterId: 'demo-servidor',
+        requesterMatricula: 'SRV-1024',
+        requesterNome: 'João da Silva',
+        unidadeId: 'unidade-adm-01',
+        tipo: 'abono',
+        dataOcorrencia: getTodayISOString(),
+        justificativaTexto: 'Esquecimento de registro no retorno do almoço por atendimento urgente.',
+        anexoUrl: '',
+        anexoNome: '',
+        status: 'pendente',
+        createdAt: createPastDateTimestamp(0, 9, 15)
+    },
+    {
+        id: 'sol-demo-2',
+        requesterId: 'demo-estagiario',
+        requesterMatricula: 'EST-2048',
+        requesterNome: 'Lucas Oliveira',
+        unidadeId: 'unidade-adm-01',
+        tipo: 'justificativa',
+        dataOcorrencia: getTodayISOString(),
+        justificativaTexto: 'Participação em apresentação acadêmica obrigatória.',
+        anexoUrl: '',
+        anexoNome: 'comprovante_faculdade.pdf',
+        status: 'aprovado',
+        createdAt: createPastDateTimestamp(1, 14, 0)
+    }
+];
+
+const getInitialDemoMessages = () => [
+    {
+        id: 'msg-demo-1',
+        text: 'Prezados servidores e estagiários, lembramos que o fechamento da folha e envio de abonos do mês encerra-se nesta sexta-feira.',
+        senderName: 'Carlos Souza',
+        senderRole: 'rh',
+        createdAt: createPastDateTimestamp(0, 8, 0),
+        readBy: {
+            'demo-servidor': {
+                nome: 'João da Silva',
+                matricula: 'SRV-1024',
+                readAt: new Date()
+            }
+        }
+    },
+    {
+        id: 'msg-demo-2',
+        text: 'Manutenção preventiva programada no portal da Secretaria neste sábado das 08h às 12h.',
+        senderName: 'Maria Santos',
+        senderRole: 'gestor',
+        createdAt: createPastDateTimestamp(2, 10, 30),
+        readBy: {}
+    }
+];
+
 const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
-    const [unidades, setUnidades] = useState({});
+    const [unidades, setUnidades] = useState(DEMO_UNIDADES);
     const [globalMessages, setGlobalMessages] = useState([]);
-    const [allUsers, setAllUsers] = useState([]); 
+    const [allUsers, setAllUsers] = useState(() => Object.values(DEMO_USERS_MAP)); 
 
-    // Carregar unidades
+    // Estados do Modo Demo (Persistentes durante a sessão)
+    const [demoPoints, setDemoPoints] = useState(getInitialDemoPoints);
+    const [demoSolicitacoes, setDemoSolicitacoes] = useState(getInitialDemoSolicitacoes);
+    const [demoUsersList, setDemoUsersList] = useState(() => Object.values(DEMO_USERS_MAP));
+    const [demoUnitsMap, setDemoUnitsMap] = useState(DEMO_UNIDADES);
+    const [demoMessagesList, setDemoMessagesList] = useState(getInitialDemoMessages);
+
+    // Carregar unidades do Firebase (se conectado)
     useEffect(() => {
         if (!isFirebaseInitialized) {
-            setUnidades({
-                'unidade-adm-01': { name: 'Controle e Movimentação (Demo)' },
-                'unidade-esc-01': { name: 'Escola Municipal A (Demo)' },
-            });
+            setUnidades(demoUnitsMap);
             return;
         }
         const q = query(collection(db, `artifacts/${appId}/public/data/${UNIT_COLLECTION}`));
@@ -168,11 +315,14 @@ const AuthProvider = ({ children }) => {
             setUnidades(units);
         });
         return () => unsubscribe();
-    }, []);
+    }, [demoUnitsMap]);
 
-    // Carregar mensagens globais
+    // Carregar mensagens globais do Firebase (se conectado)
     useEffect(() => {
-        if (!isFirebaseInitialized) return;
+        if (!isFirebaseInitialized) {
+            setGlobalMessages(demoMessagesList);
+            return;
+        }
 
         const messagesRef = collection(db, `artifacts/${appId}/public/data/global_messages`);
         const q = query(messagesRef, orderBy('createdAt', 'desc'));
@@ -186,9 +336,9 @@ const AuthProvider = ({ children }) => {
         });
 
         return () => unsubscribe();
-    }, []);
+    }, [demoMessagesList]);
 
-    // Lógica de autenticação
+    // Lógica de autenticação do Firebase
     useEffect(() => {
         if (!isFirebaseInitialized) {
             setIsLoading(false);
@@ -223,41 +373,140 @@ const AuthProvider = ({ children }) => {
         return () => unsubscribe();
     }, []);
 
+    // Função de Login no Modo Demonstração
+    const handleLoginDemo = useCallback((roleKey) => {
+        const demoUser = DEMO_USERS_MAP[roleKey] || DEMO_USERS_MAP.servidor;
+        setUser(demoUser);
+        setUnidades(demoUnitsMap);
+        setAllUsers(demoUsersList);
+        setGlobalMessages(demoMessagesList);
+        setIsLoading(false);
+    }, [demoUnitsMap, demoUsersList, demoMessagesList]);
+
+    // Funções de mutação do modo Demonstração
+    const addDemoPoint = useCallback((pointData) => {
+        const newPt = {
+            id: 'demo-pt-' + Date.now(),
+            timestamp: pointData.timestamp || Timestamp.fromDate(new Date()),
+            tipo: pointData.tipo,
+            userId: pointData.userId,
+            unidadeId: pointData.unidadeId || 'unidade-adm-01',
+            observacao: pointData.observacao || null
+        };
+        setDemoPoints(prev => ({
+            ...prev,
+            [pointData.userId]: [newPt, ...(prev[pointData.userId] || [])]
+        }));
+        return newPt;
+    }, []);
+
+    const updateDemoPoint = useCallback((servidorId, pointId, newDate, observacao) => {
+        setDemoPoints(prev => ({
+            ...prev,
+            [servidorId]: (prev[servidorId] || []).map(p =>
+                p.id === pointId
+                    ? { ...p, timestamp: Timestamp.fromDate(newDate), observacao: observacao || null }
+                    : p
+            ).sort((a, b) => b.timestamp.toDate() - a.timestamp.toDate())
+        }));
+    }, []);
+
+    const deleteDemoPoint = useCallback((servidorId, pointId) => {
+        setDemoPoints(prev => ({
+            ...prev,
+            [servidorId]: (prev[servidorId] || []).filter(p => p.id !== pointId)
+        }));
+    }, []);
+
+    const addDemoSolicitation = useCallback((solicitationData) => {
+        const newSol = {
+            id: 'demo-sol-' + Date.now(),
+            status: 'pendente',
+            createdAt: Timestamp.fromDate(new Date()),
+            ...solicitationData
+        };
+        setDemoSolicitacoes(prev => [newSol, ...prev]);
+        return newSol;
+    }, []);
+
+    const updateDemoSolicitationStatus = useCallback((solicitationId, status) => {
+        setDemoSolicitacoes(prev => prev.map(s => s.id === solicitationId ? { ...s, status } : s));
+    }, []);
+
+    const deleteDemoSolicitation = useCallback((solicitationId) => {
+        setDemoSolicitacoes(prev => prev.filter(s => s.id !== solicitationId));
+    }, []);
+
+    const saveDemoUser = useCallback((userObj) => {
+        setDemoUsersList(prev => prev.map(u => u.id === userObj.id ? { ...u, ...userObj } : u));
+        setAllUsers(prev => prev.map(u => u.id === userObj.id ? { ...u, ...userObj } : u));
+    }, []);
+
+    const deleteDemoUser = useCallback((userId) => {
+        setDemoUsersList(prev => prev.filter(u => u.id !== userId));
+        setAllUsers(prev => prev.filter(u => u.id !== userId));
+    }, []);
+
+    const saveDemoUnit = useCallback((unitObj) => {
+        const id = unitObj.id || ('demo-unit-' + Date.now());
+        const updated = { id, name: unitObj.name };
+        setDemoUnitsMap(prev => ({ ...prev, [id]: updated }));
+        setUnidades(prev => ({ ...prev, [id]: updated }));
+    }, []);
+
+    const deleteDemoUnit = useCallback((unitId) => {
+        setDemoUnitsMap(prev => {
+            const copy = { ...prev };
+            delete copy[unitId];
+            return copy;
+        });
+        setUnidades(prev => {
+            const copy = { ...prev };
+            delete copy[unitId];
+            return copy;
+        });
+    }, []);
+
+    const addDemoMessage = useCallback((msg) => {
+        const newMsg = {
+            id: 'demo-msg-' + Date.now(),
+            createdAt: Timestamp.fromDate(new Date()),
+            readBy: {},
+            ...msg
+        };
+        setDemoMessagesList(prev => [newMsg, ...prev]);
+        setGlobalMessages(prev => [newMsg, ...prev]);
+    }, []);
+
+    const deleteDemoMessage = useCallback((msgId) => {
+        setDemoMessagesList(prev => prev.filter(m => m.id !== msgId));
+        setGlobalMessages(prev => prev.filter(m => m.id !== msgId));
+    }, []);
+
+    const updateDemoUserProfile = useCallback((userId, updates) => {
+        setUser(prev => prev && prev.uid === userId ? { ...prev, ...updates } : prev);
+        setDemoUsersList(prev => prev.map(u => u.uid === userId || u.id === userId ? { ...u, ...updates } : u));
+        setAllUsers(prev => prev.map(u => u.uid === userId || u.id === userId ? { ...u, ...updates } : u));
+    }, []);
+
     const handleSignUp = useCallback(async (nome, email, matricula, password) => {
         if (!isFirebaseInitialized) {
             throw new Error('O cadastro não está disponível no modo de demonstração.');
         }
 
-        //try {
-           // const usersRef = collection(db, 'artifacts', appId, 'public', 'data', USER_COLLECTION);
-            //const q = query(usersRef, where("matricula", "==", matricula));
-            //const querySnapshot = await getDocs(q);
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
 
-            //if (!querySnapshot.empty) {
-               // throw new Error("Esta matrícula já está em uso.");
-            //}
-
-            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-            const user = userCredential.user;
-
-            const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', USER_COLLECTION, user.uid);
-            await setDoc(userDocRef, {
-                nome,
-                email,
-                matricula,
-                role: 'servidor',
-                unidadeId: null,
-                createdAt: new Date(),
-            });
-
-       // } catch (error) {
-          //  console.error("Firebase sign-up failed:", error);
-          //  if (error.code === 'auth/email-already-in-use') {
-           //     throw new Error("Este email já está em uso.");
-          //  }
-        //    throw new Error(error.message || "Falha ao criar a conta.");
-      //  } //
-   }, []);
+        const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', USER_COLLECTION, user.uid);
+        await setDoc(userDocRef, {
+            nome,
+            email,
+            matricula,
+            role: 'servidor',
+            unidadeId: null,
+            createdAt: new Date(),
+        });
+    }, []);
 
     const handleLogin = useCallback(async (email, password) => {
         if (!isFirebaseInitialized) {
@@ -284,10 +533,9 @@ const AuthProvider = ({ children }) => {
         }
     }, []);
 
-
     const handleLogout = useCallback(async () => {
-        if (isFirebaseInitialized) {
-            await signOut(auth);
+        if (isFirebaseInitialized && auth) {
+            try { await signOut(auth); } catch (e) {}
         }
         setUser(null);
     }, []);
@@ -304,10 +552,31 @@ const AuthProvider = ({ children }) => {
         handleLogout,
         handleSignUp,
         handleForgotPassword,
+        handleLoginDemo,
+        demoPoints,
+        demoSolicitacoes,
+        addDemoPoint,
+        updateDemoPoint,
+        deleteDemoPoint,
+        addDemoSolicitation,
+        updateDemoSolicitationStatus,
+        deleteDemoSolicitation,
+        saveDemoUser,
+        deleteDemoUser,
+        saveDemoUnit,
+        deleteDemoUnit,
+        addDemoMessage,
+        deleteDemoMessage,
+        updateDemoUserProfile,
         db,
         auth,
         storage 
-    }), [user, isLoading, unidades, globalMessages, allUsers, handleLogin, handleLogout, handleSignUp, handleForgotPassword]);
+    }), [
+        user, isLoading, unidades, globalMessages, allUsers, handleLogin, handleLogout, handleSignUp, handleForgotPassword,
+        handleLoginDemo, demoPoints, demoSolicitacoes, addDemoPoint, updateDemoPoint, deleteDemoPoint,
+        addDemoSolicitation, updateDemoSolicitationStatus, deleteDemoSolicitation, saveDemoUser, deleteDemoUser,
+        saveDemoUnit, deleteDemoUnit, addDemoMessage, deleteDemoMessage, updateDemoUserProfile
+    ]);
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
@@ -862,7 +1131,7 @@ const MaintenanceScreen = () => {
 
 // --- NOVO COMPONENTE: Modal de Perfil ---
 const ProfileModal = ({ isOpen, onClose }) => {
-    const { user, db, auth, storage, handleLogout } = useAuthContext();
+    const { user, db, auth, storage, handleLogout, updateDemoUserProfile } = useAuthContext();
     const { setMessage: setGlobalMessage } = useGlobalMessage();
     const [activeTab, setActiveTab] = useState('personal'); // 'personal' or 'security'
     const [loading, setLoading] = useState(false);
@@ -900,6 +1169,15 @@ const ProfileModal = ({ isOpen, onClose }) => {
     const handleSavePersonal = async (e) => {
         e.preventDefault();
         setLoading(true);
+
+        if (user?.isDemo) {
+            updateDemoUserProfile(user.uid, { nome: name, matricula, photoURL: photoPreview });
+            setGlobalMessage({ type: 'success', title: 'Perfil Atualizado (Demo)', message: 'Seus dados foram atualizados no modo demonstração.' });
+            setLoading(false);
+            onClose();
+            return;
+        }
+
         try {
             // Se user.photoURL for undefined, usamos null
             let photoURL = user.photoURL || null;
@@ -925,7 +1203,6 @@ const ProfileModal = ({ isOpen, onClose }) => {
             });
 
             setGlobalMessage({ type: 'success', title: 'Perfil Atualizado', message: 'Seus dados foram salvos.' });
-            // Força um reload suave ou aguarda o contexto atualizar
         } catch (error) {
             console.error(error);
             setGlobalMessage({ type: 'error', title: 'Erro', message: 'Falha ao atualizar perfil. ' + error.message });
@@ -937,6 +1214,15 @@ const ProfileModal = ({ isOpen, onClose }) => {
     const handleSaveSecurity = async (e) => {
         e.preventDefault();
         setLoading(true);
+
+        if (user?.isDemo) {
+            updateDemoUserProfile(user.uid, { email });
+            setGlobalMessage({ type: 'success', title: 'Segurança Atualizada (Demo)', message: 'Email alterado no modo demonstração.' });
+            setLoading(false);
+            onClose();
+            return;
+        }
+
         const currentUser = auth.currentUser;
         try {
             // Atualizar Email
@@ -969,33 +1255,53 @@ const ProfileModal = ({ isOpen, onClose }) => {
 
     return (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 animate-in fade-in">
-            <div className="bg-white dark:bg-gray-900 rounded-xl shadow-2xl w-full max-w-lg flex flex-col max-h-[90vh]">
+            <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-in zoom-in-95 border border-slate-200 dark:border-gray-800">
                 <div className="p-6 border-b dark:border-gray-800 flex justify-between items-center">
                     <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 flex items-center">
-                        <Settings className="w-6 h-6 mr-2 text-blue-600" /> Meu Perfil
+                        <Settings className="w-5 h-5 mr-2 text-blue-600" /> Meu Perfil
                     </h3>
-                    <button onClick={onClose} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><X /></button>
+                    <button onClick={onClose} className="text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300">
+                        <X className="w-6 h-6" />
+                    </button>
                 </div>
 
-                <div className="flex border-b dark:border-gray-800">
-                    <button onClick={() => setActiveTab('personal')} className={`flex-1 py-3 text-sm font-medium ${activeTab === 'personal' ? 'text-blue-600 border-b-2 border-blue-600' : 'text-slate-500'}`}>Dados Pessoais</button>
-                    <button onClick={() => setActiveTab('security')} className={`flex-1 py-3 text-sm font-medium ${activeTab === 'security' ? 'text-blue-600 border-b-2 border-blue-600' : 'text-slate-500'}`}>Segurança</button>
+                {/* Tabs */}
+                <div className="flex border-b border-slate-200 dark:border-gray-800 px-6">
+                    <button
+                        onClick={() => setActiveTab('personal')}
+                        className={`py-3 px-4 text-sm font-medium border-b-2 transition ${
+                            activeTab === 'personal'
+                                ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400'
+                        }`}
+                    >
+                        Dados Pessoais
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('security')}
+                        className={`py-3 px-4 text-sm font-medium border-b-2 transition ${
+                            activeTab === 'security'
+                                ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400'
+                        }`}
+                    >
+                        Segurança & Acesso
+                    </button>
                 </div>
 
-                <div className="p-6 overflow-y-auto">
+                <div className="p-6">
                     {activeTab === 'personal' ? (
-                        <form onSubmit={handleSavePersonal} className="space-y-6">
-                            {/* Upload de Foto */}
-                            <div className="flex flex-col items-center">
+                        <form onSubmit={handleSavePersonal} className="space-y-4">
+                            <div className="flex flex-col items-center mb-6">
                                 <div className="relative">
                                     {photoPreview ? (
-                                        <img src={photoPreview} alt="Perfil" className="w-24 h-24 rounded-full object-cover border-4 border-slate-100 dark:border-gray-800 shadow-lg" />
+                                        <img src={photoPreview} alt="Foto de Perfil" className="w-24 h-24 rounded-full object-cover border-4 border-slate-100 dark:border-gray-800 shadow" />
                                     ) : (
-                                        <div className="w-24 h-24 rounded-full bg-slate-200 dark:bg-gray-800 flex items-center justify-center border-4 border-slate-100 dark:border-gray-700">
-                                            <UserCircle className="w-12 h-12 text-slate-400" />
+                                        <div className="w-24 h-24 rounded-full bg-slate-100 dark:bg-gray-800 flex items-center justify-center text-slate-400 border-4 border-slate-50 dark:border-gray-700 shadow">
+                                            <UserCircle className="w-16 h-16" />
                                         </div>
                                     )}
-                                    <label className="absolute bottom-0 right-0 p-2 bg-blue-600 rounded-full text-white cursor-pointer hover:bg-blue-700 transition shadow-md">
+                                    <label className="absolute bottom-0 right-0 p-2 bg-blue-600 text-white rounded-full cursor-pointer hover:bg-blue-700 shadow">
                                         <Camera className="w-4 h-4" />
                                         <input type="file" className="hidden" accept="image/*" onChange={handleFileChange} />
                                     </label>
@@ -1047,7 +1353,7 @@ const ProfileModal = ({ isOpen, onClose }) => {
 
 
 const LoginScreen = ({ onSwitchToSignUp, onSwitchToForgotPassword }) => {
-    const { handleLogin } = useAuthContext();
+    const { handleLogin, handleLoginDemo } = useAuthContext();
     const { setMessage: setGlobalMessage } = useGlobalMessage();
 
     // --- CORREÇÃO VERCEL: Lê o localStorage *antes* dos hooks ---
@@ -1092,14 +1398,14 @@ const LoginScreen = ({ onSwitchToSignUp, onSwitchToForgotPassword }) => {
             <div className="absolute top-4 right-4">
                 <ThemeToggleButton />
             </div>
-            <div className="text-center mb-8">
-                 <img src="https://i.ibb.co/932Mzz8w/SITECicone.png" alt="Logo Sitec" className="mx-auto mb-4" style={{ width: '60px', height: '60px' }} />
-                <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-100">Controle de Ponto</h2>
-                <p className="text-slate-500 dark:text-slate-400">Acesse sua conta para continuar.</p>
+            <div className="text-center mb-6">
+                 <img src="https://i.ibb.co/932Mzz8w/SITECicone.png" alt="Logo Sitec" className="mx-auto mb-3" style={{ width: '56px', height: '56px' }} />
+                <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100">Controle de Ponto</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Acesse sua conta ou use um perfil de demonstração.</p>
             </div>
-            <form onSubmit={onLogin} className="space-y-4">
-                 <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required className="w-full p-3 border rounded-lg bg-slate-50 dark:bg-gray-800 dark:border-gray-700 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
-                 <input type="password" placeholder="Senha" value={password} onChange={(e) => setPassword(e.target.value)} required className="w-full p-3 border rounded-lg bg-slate-50 dark:bg-gray-800 dark:border-gray-700 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
+            <form onSubmit={onLogin} className="space-y-3.5">
+                 <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required className="w-full p-3 border rounded-lg bg-slate-50 dark:bg-gray-800 dark:border-gray-700 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition text-sm" />
+                 <input type="password" placeholder="Senha" value={password} onChange={(e) => setPassword(e.target.value)} required className="w-full p-3 border rounded-lg bg-slate-50 dark:bg-gray-800 dark:border-gray-700 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition text-sm" />
 
                  <div className="flex items-center space-x-2">
                     <input
@@ -1111,19 +1417,89 @@ const LoginScreen = ({ onSwitchToSignUp, onSwitchToForgotPassword }) => {
                     />
                     <label 
                         htmlFor="rememberMe" 
-                        className="text-sm text-slate-600 dark:text-slate-300"
+                        className="text-xs text-slate-600 dark:text-slate-300"
                     >
                         Lembrar meu email
                     </label>
                  </div>
 
-                 <button type="submit" disabled={loading} className="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 disabled:bg-blue-400 flex justify-center items-center transition shadow-sm hover:shadow-md">
-                    {loading ? <Loader2 className="w-6 h-6 animate-spin"/> : 'Entrar'}
+                 <button type="submit" disabled={loading} className="w-full py-2.5 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 disabled:bg-blue-400 flex justify-center items-center transition shadow-sm hover:shadow-md text-sm">
+                    {loading ? <Loader2 className="w-5 h-5 animate-spin"/> : 'Entrar'}
                  </button>
             </form>
-            <div className="mt-4 flex justify-between items-center text-sm">
+            <div className="mt-3 flex justify-between items-center text-xs">
                 <button onClick={onForgotPasswordClick} className="text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition">Esqueceu a Senha?</button>
                 <button onClick={onSwitchToSignUp} className="font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition">Criar Conta</button>
+            </div>
+
+            {/* --- SEÇÃO MODO DEMONSTRAÇÃO --- */}
+            <div className="mt-6 pt-5 border-t border-slate-200 dark:border-gray-800">
+                <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5" /> Modo Demonstração
+                    </span>
+                    <span className="text-[10px] bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 px-1.5 py-0.5 rounded font-medium">1-Clique</span>
+                </div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-3">
+                    Acesse imediatamente sem senha para testar os recursos do sistema:
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                    <button
+                        type="button"
+                        onClick={() => handleLoginDemo('servidor')}
+                        className="flex items-center p-2 rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/70 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-left transition group shadow-sm"
+                    >
+                        <div className="p-1.5 rounded-md bg-emerald-600 text-white mr-2 shadow-sm">
+                            <User className="w-3.5 h-3.5" />
+                        </div>
+                        <div className="min-w-0">
+                            <p className="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 truncate">Servidor</p>
+                            <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">Ponto & Abonos</p>
+                        </div>
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => handleLoginDemo('estagiario')}
+                        className="flex items-center p-2 rounded-lg border border-indigo-200 dark:border-indigo-800/60 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-left transition group shadow-sm"
+                    >
+                        <div className="p-1.5 rounded-md bg-indigo-600 text-white mr-2 shadow-sm">
+                            <GraduationCap className="w-3.5 h-3.5" />
+                        </div>
+                        <div className="min-w-0">
+                            <p className="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate">Estagiário</p>
+                            <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">Jornada de 4h</p>
+                        </div>
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => handleLoginDemo('gestor')}
+                        className="flex items-center p-2 rounded-lg border border-blue-200 dark:border-blue-800/60 bg-blue-50/70 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-left transition group shadow-sm"
+                    >
+                        <div className="p-1.5 rounded-md bg-blue-600 text-white mr-2 shadow-sm">
+                            <Briefcase className="w-3.5 h-3.5" />
+                        </div>
+                        <div className="min-w-0">
+                            <p className="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate">Gestor</p>
+                            <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">Equipe & Ajustes</p>
+                        </div>
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => handleLoginDemo('rh')}
+                        className="flex items-center p-2 rounded-lg border border-purple-200 dark:border-purple-800/60 bg-purple-50/70 dark:bg-purple-950/40 hover:bg-purple-100 dark:hover:bg-purple-900/60 text-left transition group shadow-sm"
+                    >
+                        <div className="p-1.5 rounded-md bg-purple-600 text-white mr-2 shadow-sm">
+                            <ShieldCheck className="w-3.5 h-3.5" />
+                        </div>
+                        <div className="min-w-0">
+                            <p className="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-purple-600 dark:group-hover:text-purple-400 truncate">RH / Admin</p>
+                            <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">Painel Completo</p>
+                        </div>
+                    </button>
+                </div>
             </div>
         </div>
     );
@@ -1241,7 +1617,6 @@ const formatDuration = (ms) => {
     return `${sign}${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
 };
 
-// --- 👇 ADICIONE ESTE NOVO HELPER 👇 ---
 const formatFullTime = (date) => {
     if (!date) return '00:00:00';
     const hours = String(date.getHours()).padStart(2, '0');
@@ -1249,10 +1624,9 @@ const formatFullTime = (date) => {
     const seconds = String(date.getSeconds()).padStart(2, '0');
     return `${hours}:${minutes}:${seconds}`;
 };
-// --- 👆 FIM DO NOVO HELPER 👆 ---
 
 const SolicitationModal = ({ isOpen, onClose }) => {
-    const { user, db, storage } = useAuthContext();
+    const { user, db, storage, addDemoSolicitation } = useAuthContext();
     const { setMessage: setGlobalMessage } = useGlobalMessage();
     const [formData, setFormData] = useState({
         tipo: 'abono',
@@ -1270,11 +1644,43 @@ const SolicitationModal = ({ isOpen, onClose }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (!isFirebaseInitialized) {
-            setGlobalMessage({ type: 'warning', title: 'Modo Demo', message: 'Envio de solicitações desabilitado.' });
+        setLoading(true);
+
+        if (user?.isDemo) {
+            setTimeout(() => {
+                addDemoSolicitation({
+                    requesterId: user.uid,
+                    requesterMatricula: user.matricula,
+                    requesterNome: user.nome,
+                    unidadeId: user.unidadeId,
+                    tipo: formData.tipo,
+                    dataOcorrencia: formData.dataOcorrencia,
+                    justificativaTexto: formData.justificativaTexto,
+                    anexoUrl: formData.anexoFile ? URL.createObjectURL(formData.anexoFile) : '',
+                    anexoNome: formData.anexoFile ? formData.anexoFile.name : '',
+                });
+                setGlobalMessage({
+                    type: 'success',
+                    title: 'Solicitação Enviada (Demo)',
+                    message: `Sua solicitação de ${formData.tipo} foi enviada com sucesso no modo demonstração.`
+                });
+                setLoading(false);
+                onClose();
+                setFormData({
+                    tipo: 'abono',
+                    dataOcorrencia: getTodayISOString(),
+                    justificativaTexto: '',
+                    anexoFile: null,
+                });
+            }, 300);
             return;
         }
-        setLoading(true);
+
+        if (!isFirebaseInitialized) {
+            setGlobalMessage({ type: 'warning', title: 'Modo Demo', message: 'Envio de solicitações desabilitado.' });
+            setLoading(false);
+            return;
+        }
 
         try {
             let anexoUrl = '';
@@ -1364,29 +1770,39 @@ const SolicitationModal = ({ isOpen, onClose }) => {
 };
 
 const ServidorDashboard = () => {
-    const { user, userId, db, handleLogout, unidades, globalMessages } = useAuthContext();
+    const { 
+        user, userId, db, handleLogout, unidades, globalMessages,
+        demoPoints, demoSolicitacoes, addDemoPoint
+    } = useAuthContext();
     const { setMessage: setGlobalMessage } = useGlobalMessage();
-    const now = useClock(); // <-- ADICIONE ESTA LINHA
+    const now = useClock(); 
     const [points, setPoints] = useState([]);
     const [lastPoint, setLastPoint] = useState(null);
     const [clockInLoading, setClockInLoading] = useState(false);
-    const [actionToConfirm, setActionToConfirm] = useState(null); // <-- ADICIONE ESTE ESTADO
+    const [actionToConfirm, setActionToConfirm] = useState(null); 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [solicitacoes, setSolicitacoes] = useState([]);
-    const [isProfileOpen, setIsProfileOpen] = useState(false); // <-- ADICIONE
+    const [isProfileOpen, setIsProfileOpen] = useState(false); 
 
     const [viewDate, setViewDate] = useState(getTodayISOString());
 
     const [isNotificationListOpen, setIsNotificationListOpen] = useState(false);
     const [unreadCount, setUnreadCount] = useState(0);
-    const lastReadTimestamp = localStorage.getItem(`lastReadTimestamp_${userId}`) || 0; // Chave por usuário
+    const lastReadTimestamp = localStorage.getItem(`lastReadTimestamp_${userId}`) || 0; 
 
     const pointCollectionPath = useMemo(() => `artifacts/${appId}/users/${userId}/registros_ponto`, [userId]);
     const solicitacoesCollectionPath = useMemo(() => `artifacts/${appId}/public/data/solicitacoes`, []);
     const unidadeNome = unidades[user?.unidadeId]?.name || 'Unidade não encontrada';
 
-    // Este useEffect busca TODOS os pontos
     useEffect(() => {
+        if (user?.isDemo) {
+            const userPts = demoPoints[userId] || [];
+            setPoints(userPts);
+            setLastPoint(userPts[0] || null);
+            setSolicitacoes((demoSolicitacoes || []).filter(s => s.requesterId === userId));
+            return;
+        }
+
         if (!isFirebaseInitialized || !userId) return;
 
         const qPoints = query(collection(db, pointCollectionPath), orderBy('timestamp', 'desc'));
@@ -1402,9 +1818,8 @@ const ServidorDashboard = () => {
         });
 
         return () => { unsubPoints(); unsubSolicitations(); };
-    }, [db, userId, pointCollectionPath, solicitacoesCollectionPath]);
+    }, [db, userId, pointCollectionPath, solicitacoesCollectionPath, user?.isDemo, demoPoints, demoSolicitacoes]);
 
-    // Calcula msgs não lidas
     useEffect(() => {
         if (globalMessages.length > 0) {
             const newUnreadCount = globalMessages.filter(
@@ -1414,12 +1829,10 @@ const ServidorDashboard = () => {
         }
     }, [globalMessages, lastReadTimestamp]);
 
-// Substitua todo o bloco 'const dailySummary = ...' por isto:
     const dailySummary = useMemo(() => {
         const summary = {};
         let totalBalanceMs = 0;
         
-        // Agrupa os pontos por dia
         [...points].reverse().forEach(point => {
             const dateKey = formatDateOnly(point.timestamp);
             if (!summary[dateKey]) {
@@ -1428,7 +1841,6 @@ const ServidorDashboard = () => {
             summary[dateKey].points.push(point);
         });
 
-        // Calcula o tempo para cada dia
         Object.keys(summary).sort().forEach(dateKey => {
             const day = summary[dateKey];
             let totalWorkedMs = 0;
@@ -1438,21 +1850,19 @@ const ServidorDashboard = () => {
                 const type = p.tipo;
                 const timestamp = p.timestamp.toDate().getTime();
 
-                // --- LÓGICA JORNADA CONTÍNUA (Pausa conta como trabalho) ---
                 if (type === 'entrada') {
-                    // O relógio começa a contar na entrada
                     if(currentSegmentStart === null) currentSegmentStart = timestamp;
                 } 
                 else if (type === 'saida' && currentSegmentStart !== null) {
-                    // O relógio só para na saída. Pausa e Volta são ignorados pelo contador.
                     totalWorkedMs += (timestamp - currentSegmentStart);
                     currentSegmentStart = null;
                 }
             });
 
-            // Se o dia é HOJE e ainda não saiu, calcula o tempo até AGORA (tempo real)
-            if (currentSegmentStart !== null && dateKey === formatDateOnly(now)) {
-                totalWorkedMs += (now.getTime() - currentSegmentStart);
+            if (currentSegmentStart !== null) {
+                if (dateKey === formatDateOnly(Timestamp.fromDate(now))) {
+                    totalWorkedMs += (now.getTime() - currentSegmentStart);
+                }
             }
 
             day.totalMs = totalWorkedMs;
@@ -1621,10 +2031,32 @@ const ServidorDashboard = () => {
 // --- 👆 FIM DO BLOCO NOVO 👆 ---
 
     const registerPoint = useCallback(async (type) => {
-        if (!userId || nextPointType === 'finished' || !isFirebaseInitialized) {
+        if (!userId || nextPointType === 'finished') {
+            return;
+        }
+
+        if (user?.isDemo) {
+            setClockInLoading(true);
+            setTimeout(() => {
+                const newPt = addDemoPoint({
+                    userId,
+                    tipo: type,
+                    unidadeId: user.unidadeId,
+                    observacao: null
+                });
+                setPoints(prev => [newPt, ...prev]);
+                setLastPoint(newPt);
+                setGlobalMessage({ type: 'success', title: 'Ponto Registrado (Demo)!', message: `Sua ${type} foi registrada no modo demonstração.` });
+                setClockInLoading(false);
+            }, 300);
+            return;
+        }
+
+        if (!isFirebaseInitialized) {
             setGlobalMessage({ type: 'warning', title: 'Modo Demo', message: 'Registro de ponto desabilitado.'});
             return;
         }
+
         setClockInLoading(true);
 
         try {
@@ -1640,7 +2072,7 @@ const ServidorDashboard = () => {
         } finally {
             setClockInLoading(false);
         }
-    }, [userId, db, pointCollectionPath, user?.unidadeId, nextPointType, setGlobalMessage]);
+    }, [userId, db, pointCollectionPath, user?.unidadeId, user?.isDemo, nextPointType, setGlobalMessage, addDemoPoint]);
 
     // Esta função será chamada pelo "Confirmar" do modal
     const handleConfirmPoint = async () => {
@@ -1894,7 +2326,11 @@ const ServidorDashboard = () => {
 };
 
 const GestorDashboard = () => {
-    const { user, db, handleLogout, unidades, globalMessages, allUsers } = useAuthContext();
+    const { 
+        user, db, handleLogout, unidades, globalMessages, allUsers,
+        demoPoints, demoSolicitacoes, addDemoPoint, updateDemoPoint, deleteDemoPoint,
+        updateDemoSolicitationStatus, deleteDemoSolicitation
+    } = useAuthContext();
     const { setMessage: setGlobalMessage } = useGlobalMessage();
     const [solicitacoes, setSolicitacoes] = useState([]);
     const [loadingAction, setLoadingAction] = useState(null);
@@ -1903,7 +2339,7 @@ const GestorDashboard = () => {
     const [servidoresDaUnidade, setServidoresDaUnidade] = useState([]);
     const [pontosDosServidores, setPontosDosServidores] = useState({});
     const [loadingRegistros, setLoadingRegistros] = useState(true);
-    const [isProfileOpen, setIsProfileOpen] = useState(false); // <-- ADICIONE
+    const [isProfileOpen, setIsProfileOpen] = useState(false);
 
     const [selectedUnidadeId, setSelectedUnidadeId] = useState('all');
     const [searchTerm, setSearchTerm] = useState('');
@@ -1916,25 +2352,26 @@ const GestorDashboard = () => {
 
     const [viewingMessageReads, setViewingMessageReads] = useState(null);
 
-    // --- NOVO: State para o modal de edição de ponto ---
-    const [editingPoint, setEditingPoint] = useState(null); // { ponto, servidorId, servidorNome }
-    const [addingPointForUser, setAddingPointForUser] = useState(null); // <-- ADICIONE ESTA LINHA
-    const [pointToDelete, setPointToDelete] = useState(null); // <-- ADICIONE ESTA LINHA
-    const [isDeleting, setIsDeleting] = useState(false); // <-- ADICIONE ESTA LINHA
+    // State para o modal de edição de ponto
+    const [editingPoint, setEditingPoint] = useState(null); 
+    const [addingPointForUser, setAddingPointForUser] = useState(null); 
+    const [pointToDelete, setPointToDelete] = useState(null); 
+    const [isDeleting, setIsDeleting] = useState(false); 
 
-    // --- 👇 ADICIONE ESTES DOIS NOVOS ESTADOS 👇 ---
-    const [viewingServerBalance, setViewingServerBalance] = useState(null); // Guarda o { id, nome, role } do servidor
+    const [viewingServerBalance, setViewingServerBalance] = useState(null); 
     const [serverBalanceData, setServerBalanceData] = useState({ totalBalanceMs: 0, loading: false });
-    // --- 👆 FIM DA ADIÇÃO 👆 ---
 
-    // --- 👇 ADICIONE ESTES DOIS NOVOS ESTADOS 👇 ---
     const [solicitationToDelete, setSolicitationToDelete] = useState(null);
     const [isDeletingSolicitation, setIsDeletingSolicitation] = useState(false);
-    // --- 👆 FIM DA ADIÇÃO 👆 ---
 
     const solicitacoesCollectionPath = useMemo(() => `artifacts/${appId}/public/data/solicitacoes`, []);
 
     useEffect(() => {
+        if (user?.isDemo) {
+            setSolicitacoes(demoSolicitacoes || []);
+            return;
+        }
+
         if (!isFirebaseInitialized) return;
 
         const q = query(
@@ -1946,7 +2383,7 @@ const GestorDashboard = () => {
             setSolicitacoes(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
         });
         return () => unsubscribe();
-    }, [db, solicitacoesCollectionPath]);
+    }, [db, solicitacoesCollectionPath, user?.isDemo, demoSolicitacoes]);
 
     useEffect(() => {
         if (globalMessages.length > 0) {
@@ -1958,34 +2395,39 @@ const GestorDashboard = () => {
     }, [globalMessages, lastReadTimestamp]);
 
     useEffect(() => {
-        if (!isFirebaseInitialized) {
-            setLoadingRegistros(false);
-            return;
-        }
+        const servidoresFiltrados = (allUsers || []).filter(
+            u => u.role === 'servidor' || u.role === 'estagiario'
+        );
 
-        // 1. CORREÇÃO DE FILTRO: 
-        // Agora filtra por 'servidor' E 'estagiario'
-        const servidoresFiltrados = allUsers.filter(
-            u => u.role === 'servidor' || u.role === 'estagiario'
-        );
+        servidoresFiltrados.sort((a, b) => {
+            const nomeA = a.nome || '';
+            const nomeB = b.nome || '';
+            return nomeA.localeCompare(nomeB);
+        });
 
-        // 2. CORREÇÃO DE ORDEM:
-        // Organiza a lista filtrada em ordem alfabética pelo nome
-        servidoresFiltrados.sort((a, b) => {
-            // Adiciona uma verificação para o caso de algum nome ser nulo
-            const nomeA = a.nome || '';
-            const nomeB = b.nome || '';
-            return nomeA.localeCompare(nomeB);
-        });
-
-        setServidoresDaUnidade(servidoresFiltrados);
-
-    }, [allUsers]);
+        setServidoresDaUnidade(servidoresFiltrados);
+    }, [allUsers]);
 
     useEffect(() => {
+        if (user?.isDemo) {
+            setLoadingRegistros(true);
+            const pontosMap = {};
+            for (const servidor of servidoresDaUnidade) {
+                const sPoints = demoPoints[servidor.id] || [];
+                const filtered = sPoints.filter(p => {
+                    const pDate = formatDateOnly(p.timestamp);
+                    return pDate === selectedDate;
+                });
+                pontosMap[servidor.id] = filtered;
+            }
+            setPontosDosServidores(pontosMap);
+            setLoadingRegistros(false);
+            return;
+        }
+
         if (!isFirebaseInitialized || !selectedDate || servidoresDaUnidade.length === 0) {
             setLoadingRegistros(false); 
-            setPontosDosServidores({}); // Limpa os pontos se não houver data ou servidores
+            setPontosDosServidores({});
             return;
         }
 
@@ -2005,7 +2447,7 @@ const GestorDashboard = () => {
                         collection(db, pointCollectionPath), 
                         where('timestamp', '>=', startOfDay),
                         where('timestamp', '<=', endOfDay),
-                        orderBy('timestamp', 'desc') // Mantém a ordem DESC para exibir
+                        orderBy('timestamp', 'desc')
                     );
 
                     const pontosSnapshot = await getDocs(qPontos);
@@ -2026,147 +2468,203 @@ const GestorDashboard = () => {
         };
 
         fetchPontosPorData();
-    }, [db, selectedDate, servidoresDaUnidade, setGlobalMessage]);
+    }, [db, selectedDate, servidoresDaUnidade, setGlobalMessage, user?.isDemo, demoPoints]);
 
+    useEffect(() => {
+        if (!viewingServerBalance) {
+            return;
+        }
 
-    // --- 👇 ADICIONE ESTE NOVO useEffect PARA CALCULAR O SALDO TOTAL 👇 ---
-    useEffect(() => {
-        // Se nenhum servidor foi selecionado, não faz nada
-        if (!viewingServerBalance) {
-            return;
-        }
+        if (user?.isDemo) {
+            setServerBalanceData({ totalBalanceMs: 0, loading: true });
+            const sPoints = demoPoints[viewingServerBalance.id] || [];
+            const summary = {};
+            let totalBalanceMs = 0;
 
-        const fetchAndCalculateBalance = async () => {
-            // 1. Mostra o spinner no modal
-            setServerBalanceData({ totalBalanceMs: 0, loading: true });
+            [...sPoints].reverse().forEach(point => {
+                const dateKey = formatDateOnly(point.timestamp);
+                if (!summary[dateKey]) {
+                    summary[dateKey] = { points: [], totalMs: 0, balanceMs: 0 };
+                }
+                summary[dateKey].push(point);
+            });
 
-            const serverId = viewingServerBalance.id;
-            const serverRole = viewingServerBalance.role;
-            const pointCollectionPath = `artifacts/${appId}/users/${serverId}/registros_ponto`;
-            
-            // 2. Busca TODOS os pontos deste servidor
-            const qPoints = query(collection(db, pointCollectionPath), orderBy('timestamp', 'asc')); // ASC para facilitar o cálculo
-            const pointsSnapshot = await getDocs(qPoints);
-            const allPoints = pointsSnapshot.docs.map(doc => doc.data());
-
-            // 3. Lógica de cálculo (IDÊNTICA ao ServidorDashboard)
-            const summary = {};
-            let totalBalanceMs = 0;
-
-            allPoints.forEach(point => {
-                const dateKey = formatDateOnly(point.timestamp);
-                if (!summary[dateKey]) {
-                    summary[dateKey] = { points: [], totalMs: 0, balanceMs: 0 };
-                }
-                summary[dateKey].points.push(point);
-            });
-
-            Object.keys(summary).sort().forEach(dateKey => {
-                const day = summary[dateKey];
-                let totalWorkedMs = 0;
-                let currentSegmentStart = null;
-                
-               day.points.forEach(p => {
-                const type = p.tipo;
-                const timestamp = p.timestamp.toDate().getTime();
+            Object.keys(summary).sort().forEach(dateKey => {
+                const day = summary[dateKey];
+                let totalWorkedMs = 0;
+                let currentSegmentStart = null;
                 
-                // Lógica JORNADA CONTÍNUA
-                if (type === 'entrada') {
-                    if(currentSegmentStart === null) currentSegmentStart = timestamp;
+                day.points.forEach(p => {
+                    const type = p.tipo;
+                    const timestamp = p.timestamp.toDate().getTime();
+                    if (type === 'entrada') {
+                        if (currentSegmentStart === null) currentSegmentStart = timestamp;
                     } 
-                // Ignora 'pausa' e 'volta'. Só para na 'saida'.
-                else if (type === 'saida' && currentSegmentStart !== null) {
-                    totalWorkedMs += (timestamp - currentSegmentStart);
-                    currentSegmentStart = null;
+                    else if (type === 'saida' && currentSegmentStart !== null) {
+                        totalWorkedMs += (timestamp - currentSegmentStart);
+                        currentSegmentStart = null;
                     }
                 });
 
-                // Pega a meta de horas do servidor (estagiário ou não)
-                const userTargetMs = getTargetHoursMs(serverRole);
-                const lastPointOfDay = day.points[day.points.length - 1];
+                const userTargetMs = getTargetHoursMs(viewingServerBalance.role);
+                const lastPointOfDay = day.points[day.points.length - 1];
 
-                // Só calcula saldo se o dia foi finalizado
-                if (lastPointOfDay && lastPointOfDay.tipo === 'saida') {
-                    day.balanceMs = totalWorkedMs - userTargetMs;
-                    totalBalanceMs += day.balanceMs;
-                }
-            });
+                if (lastPointOfDay && lastPointOfDay.tipo === 'saida') {
+                    day.balanceMs = totalWorkedMs - userTargetMs;
+                    totalBalanceMs += day.balanceMs;
+                }
+            });
 
-            // 4. Atualiza o estado com o saldo final e para o loading
-            setServerBalanceData({ totalBalanceMs: totalBalanceMs, loading: false });
-        };
+            setServerBalanceData({ totalBalanceMs, loading: false });
+            return;
+        }
 
-        fetchAndCalculateBalance().catch(err => {
-            console.error("Erro ao calcular saldo do servidor:", err);
-            setGlobalMessage({ type: 'error', title: 'Erro de Cálculo', message: 'Não foi possível calcular o saldo.' });
-            setServerBalanceData({ totalBalanceMs: 0, loading: false });
-        });
+        const fetchAndCalculateBalance = async () => {
+            setServerBalanceData({ totalBalanceMs: 0, loading: true });
 
-    }, [viewingServerBalance, db, setGlobalMessage]); // Depende do servidor selecionado
-// --- 👆 FIM DO NOVO useEffect 👆 ---
+            const serverId = viewingServerBalance.id;
+            const serverRole = viewingServerBalance.role;
+            const pointCollectionPath = `artifacts/${appId}/users/${serverId}/registros_ponto`;
+            
+            const qPoints = query(collection(db, pointCollectionPath), orderBy('timestamp', 'asc'));
+            const pointsSnapshot = await getDocs(qPoints);
+            const allPoints = pointsSnapshot.docs.map(doc => doc.data());
+
+            const summary = {};
+            let totalBalanceMs = 0;
+
+            allPoints.forEach(point => {
+                const dateKey = formatDateOnly(point.timestamp);
+                if (!summary[dateKey]) {
+                    summary[dateKey] = { points: [], totalMs: 0, balanceMs: 0 };
+                }
+                summary[dateKey].push(point);
+            });
+
+            Object.keys(summary).sort().forEach(dateKey => {
+                const day = summary[dateKey];
+                let totalWorkedMs = 0;
+                let currentSegmentStart = null;
+                
+                day.points.forEach(p => {
+                    const type = p.tipo;
+                    const timestamp = p.timestamp.toDate().getTime();
+                    
+                    if (type === 'entrada') {
+                        if (currentSegmentStart === null) currentSegmentStart = timestamp;
+                    } 
+                    else if (type === 'saida' && currentSegmentStart !== null) {
+                        totalWorkedMs += (timestamp - currentSegmentStart);
+                        currentSegmentStart = null;
+                    }
+                });
+
+                const userTargetMs = getTargetHoursMs(serverRole);
+                const lastPointOfDay = day.points[day.points.length - 1];
+
+                if (lastPointOfDay && lastPointOfDay.tipo === 'saida') {
+                    day.balanceMs = totalWorkedMs - userTargetMs;
+                    totalBalanceMs += day.balanceMs;
+                }
+            });
+
+            setServerBalanceData({ totalBalanceMs: totalBalanceMs, loading: false });
+        };
+
+        fetchAndCalculateBalance().catch(err => {
+            console.error("Erro ao calcular saldo do servidor:", err);
+            setGlobalMessage({ type: 'error', title: 'Erro de Cálculo', message: 'Não foi possível calcular o saldo.' });
+            setServerBalanceData({ totalBalanceMs: 0, loading: false });
+        });
+
+    }, [viewingServerBalance, db, setGlobalMessage, user?.isDemo, demoPoints]);
 
     const handleUpdatePointTime = async (newTime, observacao) => { 
-            if (!editingPoint) return;
+        if (!editingPoint) return;
 
-            const [hours, minutes] = newTime.split(':').map(Number);
+        const [hours, minutes] = newTime.split(':').map(Number);
+        const originalTimestamp = editingPoint.timestamp.toDate();
+        const newDate = new Date(originalTimestamp);
+        newDate.setHours(hours);
+        newDate.setMinutes(minutes);
 
-            // Pega a data original (do dia selecionado) e aplica a nova hora/minuto
-            const originalTimestamp = editingPoint.timestamp.toDate();
-            const newDate = new Date(originalTimestamp);
-            newDate.setHours(hours);
-            newDate.setMinutes(minutes);
+        if (user?.isDemo) {
+            updateDemoPoint(editingPoint.servidorId, editingPoint.id, newDate, observacao);
+            setPontosDosServidores(prevMap => ({
+                ...prevMap,
+                [editingPoint.servidorId]: (prevMap[editingPoint.servidorId] || []).map(p =>
+                    p.id === editingPoint.id ? { ...p, timestamp: Timestamp.fromDate(newDate), observacao: observacao || null } : p
+                ).sort((a, b) => b.timestamp.toDate() - a.timestamp.toDate())
+            }));
+            setGlobalMessage({ type: 'success', title: 'Sucesso (Demo)', message: 'Registro de ponto atualizado.' });
+            setEditingPoint(null);
+            return;
+        }
 
-            const pointDocRef = doc(db, `artifacts/${appId}/users/${editingPoint.servidorId}/registros_ponto`, editingPoint.id);
+        const pointDocRef = doc(db, `artifacts/${appId}/users/${editingPoint.servidorId}/registros_ponto`, editingPoint.id);
 
-            try {
-                await updateDoc(pointDocRef, {
-                    timestamp: newDate,
-                    observacao: observacao || null // <-- ADICIONADO: Salva a observação
-                });
+        try {
+            await updateDoc(pointDocRef, {
+                timestamp: newDate,
+                observacao: observacao || null
+            });
 
-                // Atualiza o state local para refletir a mudança imediatamente
-                setPontosDosServidores(prevMap => ({
-                    ...prevMap,
-                    [editingPoint.servidorId]: prevMap[editingPoint.servidorId].map(p =>
-                        p.id === editingPoint.id ? { ...p, timestamp: Timestamp.fromDate(newDate), observacao: observacao || null } : p // <-- MODIFICADO
-                    ).sort((a, b) => b.timestamp.toDate() - a.timestamp.toDate()) // Re-ordena DESC
-                }));
+            setPontosDosServidores(prevMap => ({
+                ...prevMap,
+                [editingPoint.servidorId]: prevMap[editingPoint.servidorId].map(p =>
+                    p.id === editingPoint.id ? { ...p, timestamp: Timestamp.fromDate(newDate), observacao: observacao || null } : p
+                ).sort((a, b) => b.timestamp.toDate() - a.timestamp.toDate())
+            }));
 
-                setGlobalMessage({ type: 'success', title: 'Sucesso', message: 'Registro de ponto atualizado.' });
-                setEditingPoint(null);
-            } catch (error) {
-                console.error("Erro ao atualizar ponto:", error);
-                setGlobalMessage({ type: 'error', title: 'Erro', message: `Não foi possível salvar a alteração: ${error.message}` });
-            }
-        };
-    // --- 👆 FIM DA FUNÇÃO QUE FALTAVA 👆 ---
+            setGlobalMessage({ type: 'success', title: 'Sucesso', message: 'Registro de ponto atualizado.' });
+            setEditingPoint(null);
+        } catch (error) {
+            console.error("Erro ao atualizar ponto:", error);
+            setGlobalMessage({ type: 'error', title: 'Erro', message: `Não foi possível salvar a alteração: ${error.message}` });
+        }
+    };
 
-// --- FUNÇÃO ATUALIZADA: Salva a hora e a observação ---
-    // --- 👇 COLE A NOVA FUNÇÃO AQUI 👇 ---
-   const handleManuallyAddPoint = async (tipo, newTime, observacao) => {
+    const handleManuallyAddPoint = async (tipo, newTime, observacao) => {
         if (!addingPointForUser || !selectedDate) return;
 
         const { id: servidorId, unidadeId } = addingPointForUser;
-
-        // 1. Criar o novo Timestamp
-        // O input 'date' (selectedDate) nos dá YYYY-MM-DD
-        // O input 'time' (newTime) nos dá HH:MM
-        // Juntamos os dois para criar um Date local
         const newDate = new Date(`${selectedDate}T${newTime}:00`);
+
+        if (user?.isDemo) {
+            const newPoint = addDemoPoint({
+                userId: servidorId,
+                unidadeId: unidadeId || 'unidade-adm-01',
+                timestamp: Timestamp.fromDate(newDate),
+                tipo: tipo,
+                observacao: `(Manual por ${user.nome}): ${observacao}`
+            });
+
+            setPontosDosServidores(prevMap => {
+                const userPoints = prevMap[servidorId] || [];
+                const updatedPoints = [...userPoints, newPoint];
+                updatedPoints.sort((a, b) => b.timestamp.toDate() - a.timestamp.toDate());
+                return {
+                    ...prevMap,
+                    [servidorId]: updatedPoints
+                };
+            });
+
+            setGlobalMessage({ type: 'success', title: 'Sucesso (Demo)', message: 'Registro de ponto adicionado manualmente.' });
+            setAddingPointForUser(null);
+            return;
+        }
 
         const pointCollectionPath = `artifacts/${appId}/users/${servidorId}/registros_ponto`;
 
         try {
-            // 2. Adicionar o novo documento
             const newDocRef = await addDoc(collection(db, pointCollectionPath), {
                 userId: servidorId,
                 unidadeId: unidadeId || null,
-                timestamp: newDate, // Salva como Timestamp
+                timestamp: newDate,
                 tipo: tipo,
-                observacao: `(Manual por ${user.nome}): ${observacao}` // Adiciona quem lançou
+                observacao: `(Manual por ${user.nome}): ${observacao}`
             });
 
-            // 3. Atualizar a UI localmente (para não precisar recarregar)
             const newPoint = {
                 id: newDocRef.id,
                 userId: servidorId,
@@ -2179,7 +2677,6 @@ const GestorDashboard = () => {
             setPontosDosServidores(prevMap => {
                 const userPoints = prevMap[servidorId] || [];
                 const updatedPoints = [...userPoints, newPoint];
-                // Reordena para manter o mais recente em cima
                 updatedPoints.sort((a, b) => b.timestamp.toDate() - a.timestamp.toDate());
                 return {
                     ...prevMap,
@@ -2188,26 +2685,36 @@ const GestorDashboard = () => {
             });
 
             setGlobalMessage({ type: 'success', title: 'Sucesso', message: 'Registro de ponto adicionado manualmente.' });
-            setAddingPointForUser(null); // Fecha o modal
+            setAddingPointForUser(null);
         } catch (error) {
             console.error("Erro ao adicionar ponto manual:", error);
             setGlobalMessage({ type: 'error', title: 'Erro', message: `Não foi possível salvar o registro: ${error.message}` });
         }
     };
-    // --- 👆 FIM DA NOVA FUNÇÃO 👆 ---
 
-    // --- 👇 COLE A NOVA FUNÇÃO DE EXCLUSÃO AQUI 👇 ---
     const handleDeletePoint = async () => {
         if (!pointToDelete) return;
         setIsDeleting(true);
 
         const { id: pontoId, servidorId } = pointToDelete;
+
+        if (user?.isDemo) {
+            deleteDemoPoint(servidorId, pontoId);
+            setPontosDosServidores(prevMap => ({
+                ...prevMap,
+                [servidorId]: (prevMap[servidorId] || []).filter(p => p.id !== pontoId)
+            }));
+            setGlobalMessage({ type: 'success', title: 'Sucesso (Demo)', message: 'Registro de ponto excluído.' });
+            setPointToDelete(null);
+            setIsDeleting(false);
+            return;
+        }
+
         const pointDocRef = doc(db, `artifacts/${appId}/users/${servidorId}/registros_ponto`, pontoId);
 
         try {
             await deleteDoc(pointDocRef);
             
-            // Atualiza a UI localmente para remover o ponto
             setPontosDosServidores(prevMap => ({
                 ...prevMap,
                 [servidorId]: prevMap[servidorId].filter(p => p.id !== pontoId)
@@ -2222,12 +2729,18 @@ const GestorDashboard = () => {
             setIsDeleting(false);
         }
     };
-    // --- 👆 FIM DA NOVA FUNÇÃO 👆 ---
 
-    // --- 👇 COLE A NOVA FUNÇÃO DE EXCLUIR SOLICITAÇÃO AQUI 👇 ---
     const handleDeleteSolicitation = async () => {
         if (!solicitationToDelete) return;
         setIsDeletingSolicitation(true);
+
+        if (user?.isDemo) {
+            deleteDemoSolicitation(solicitationToDelete.id);
+            setGlobalMessage({ type: 'success', title: 'Sucesso (Demo)', message: 'Solicitação excluída.' });
+            setSolicitationToDelete(null);
+            setIsDeletingSolicitation(false);
+            return;
+        }
 
         const solDocRef = doc(db, solicitacoesCollectionPath, solicitationToDelete.id);
 
@@ -2235,7 +2748,6 @@ const GestorDashboard = () => {
             await deleteDoc(solDocRef);
             setGlobalMessage({ type: 'success', title: 'Sucesso', message: 'Solicitação excluída com sucesso.' });
             setSolicitationToDelete(null);
-            // O 'onSnapshot' (linha 1378) vai atualizar a lista automaticamente.
         } catch (error) {
             console.error("Erro ao excluir solicitação:", error);
             setGlobalMessage({ type: 'error', title: 'Erro', message: `Não foi possível excluir: ${error.message}` });
@@ -2243,10 +2755,21 @@ const GestorDashboard = () => {
             setIsDeletingSolicitation(false);
         }
     };
-    // --- 👆 FIM DA NOVA FUNÇÃO 👆 ---
 
     const handleAction = useCallback(async (solicitationId, newStatus) => {
         setLoadingAction(solicitationId + newStatus);
+
+        if (user?.isDemo) {
+            updateDemoSolicitationStatus(solicitationId, newStatus);
+            setGlobalMessage({
+                type: 'success',
+                title: 'Solicitação Atualizada (Demo)',
+                message: `O status foi alterado para ${newStatus}.`
+            });
+            setLoadingAction(null);
+            return;
+        }
+
         try {
             const solDocRef = doc(db, solicitacoesCollectionPath, solicitationId);
             await updateDoc(solDocRef, { status: newStatus, gestorId: user.uid, dataAprovacao: new Date() });
@@ -2260,7 +2783,7 @@ const GestorDashboard = () => {
         } finally {
             setLoadingAction(null);
         }
-    }, [db, solicitacoesCollectionPath, user.uid, setGlobalMessage]);
+    }, [db, solicitacoesCollectionPath, user.uid, user?.isDemo, setGlobalMessage, updateDemoSolicitationStatus]);
 
     const filteredServidores = useMemo(() => {
         return servidoresDaUnidade
@@ -2760,7 +3283,6 @@ const GestorDashboard = () => {
                 />
                 {/* 👆 FIM DA ADIÇÃO 👆 */}
 
-                        
                 {/* --- 👇 ADICIONE O NOVO MODAL DE SALDO AQUI 👇 --- */}
                 <ServerBalanceModal
                     isOpen={!!viewingServerBalance}
@@ -2785,9 +3307,8 @@ const GestorDashboard = () => {
     );
 };
 
-// --- *** ATUALIZADO *** UserManagement (Correção Vercel) ---
 const UserManagement = () => {
-    const { db, unidades, allUsers } = useAuthContext();
+    const { user: currentUser, db, unidades, allUsers, saveDemoUser, deleteDemoUser } = useAuthContext();
     const { setMessage: setGlobalMessage } = useGlobalMessage();
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
@@ -2797,21 +3318,30 @@ const UserManagement = () => {
 
     const usersCollectionPath = `artifacts/${appId}/public/data/${USER_COLLECTION}`;
 
-    // --- CORREÇÃO VERCEL: 'setAllUsers' removido ---
     useEffect(() => {
-        // Apenas define loading como 'false' quando 'allUsers' (do contexto) for carregado
-        // ou se o firebase não estiver inicializado (modo demo)
-        if (allUsers.length > 0 || !isFirebaseInitialized) {
+        if (allUsers.length > 0 || !isFirebaseInitialized || currentUser?.isDemo) {
             setLoading(false);
         }
-    }, [allUsers]);
-    // --- FIM DA CORREÇÃO ---
-
+    }, [allUsers, currentUser?.isDemo]);
 
     const handleUpdateUser = async (e) => {
         e.preventDefault();
-        if (!editingUser || !isFirebaseInitialized) return;
+        if (!editingUser) return;
         setIsSubmitting(true);
+
+        if (currentUser?.isDemo) {
+            saveDemoUser(editingUser);
+            setGlobalMessage({ type: 'success', title: 'Sucesso (Demo)', message: `Perfil do usuário ${editingUser.matricula} atualizado.` });
+            setEditingUser(null);
+            setIsSubmitting(false);
+            return;
+        }
+
+        if (!isFirebaseInitialized) {
+            setIsSubmitting(false);
+            return;
+        }
+
         try {
             const userDocRef = doc(db, usersCollectionPath, editingUser.id);
             await updateDoc(userDocRef, {
@@ -2830,8 +3360,22 @@ const UserManagement = () => {
     };
 
     const handleDeleteUser = async () => {
-        if (!userToDelete || !isFirebaseInitialized) return;
+        if (!userToDelete) return;
         setIsSubmitting(true);
+
+        if (currentUser?.isDemo) {
+            deleteDemoUser(userToDelete.id);
+            setGlobalMessage({ type: 'success', title: 'Sucesso (Demo)', message: `Usuário ${userToDelete.matricula} deletado.` });
+            setUserToDelete(null);
+            setIsSubmitting(false);
+            return;
+        }
+
+        if (!isFirebaseInitialized) {
+            setIsSubmitting(false);
+            return;
+        }
+
         try {
             const userDocRef = doc(db, usersCollectionPath, userToDelete.id);
             await deleteDoc(userDocRef);
@@ -2848,7 +3392,7 @@ const UserManagement = () => {
         setEditingUser({ ...editingUser, [e.target.name]: e.target.value });
     };
 
-    const filteredUsers = allUsers.filter(u => u.nome?.toLowerCase().includes(searchTerm.toLowerCase()) || u.matricula?.toLowerCase().includes(searchTerm.toLowerCase()));
+    const filteredUsers = (allUsers || []).filter(u => u.nome?.toLowerCase().includes(searchTerm.toLowerCase()) || u.matricula?.toLowerCase().includes(searchTerm.toLowerCase()));
     const roleMap = { 'servidor': 'Servidor', 'estagiario': 'Estagiário', 'gestor': 'Gestor', 'rh': 'RH/Admin' };
 
     return (
@@ -2917,7 +3461,7 @@ const UserManagement = () => {
                                 <label className="text-sm font-medium dark:text-slate-300">Perfil</label>
                                 <select name="role" value={editingUser.role} onChange={handleEditingChange} className="w-full p-2 border rounded-lg mt-1 dark:bg-gray-800 dark:border-gray-700 dark:text-white">
                                     <option value="servidor">Servidor</option>
-                                    <option value="estagiario">Estagiário</option> {/* <-- ADICIONADO */}
+                                    <option value="estagiario">Estagiário</option>
                                     <option value="gestor">Gestor</option>
                                     <option value="rh">RH/Admin</option>
                                 </select>
@@ -2969,10 +3513,10 @@ const UnitManagementModal = ({ isOpen, onClose, onSave, unit, setUnit, isLoading
             </div>
         </div>
     );
-}
+};
 
 const UnitManagement = () => {
-    const { db } = useAuthContext();
+    const { user: currentUser, db, unidades, saveDemoUnit, deleteDemoUnit } = useAuthContext();
     const { setMessage: setGlobalMessage } = useGlobalMessage();
     const [units, setUnits] = useState([]);
     const [, setLoading] = useState(true);
@@ -2982,8 +3526,8 @@ const UnitManagement = () => {
     const unitCollectionPath = `artifacts/${appId}/public/data/${UNIT_COLLECTION}`;
 
     useEffect(() => {
-        if (!isFirebaseInitialized) {
-            setUnits(Object.entries({'unidade-adm-01': { name: 'Controle e Movimentação' }, 'unidade-esc-01': { name: 'Escola Municipal A' }}).map(([id, data]) => ({id, ...data})));
+        if (currentUser?.isDemo || !isFirebaseInitialized) {
+            setUnits(Object.entries(unidades || {}).map(([id, data]) => ({ id, ...data })));
             setLoading(false);
             return;
         }
@@ -2993,12 +3537,26 @@ const UnitManagement = () => {
             setLoading(false);
         }, () => setLoading(false));
         return () => unsubscribe();
-    }, [db, unitCollectionPath]);
+    }, [db, unitCollectionPath, currentUser?.isDemo, unidades]);
 
     const handleSaveUnit = async (e) => {
         e.preventDefault();
-        if (!unitToEdit?.name.trim() || !isFirebaseInitialized) return;
+        if (!unitToEdit?.name.trim()) return;
         setIsSubmitting(true);
+
+        if (currentUser?.isDemo) {
+            saveDemoUnit(unitToEdit);
+            setGlobalMessage({ type: 'success', title: 'Sucesso (Demo)', message: `Unidade "${unitToEdit.name}" salva.` });
+            setUnitToEdit(null);
+            setIsSubmitting(false);
+            return;
+        }
+
+        if (!isFirebaseInitialized) {
+            setIsSubmitting(false);
+            return;
+        }
+
         try {
             if (unitToEdit.id) {
                 await updateDoc(doc(db, unitCollectionPath, unitToEdit.id), { name: unitToEdit.name.trim() });
@@ -3015,8 +3573,22 @@ const UnitManagement = () => {
     };
 
     const handleDeleteUnit = async () => {
-        if (!unitToDelete || !isFirebaseInitialized) return;
+        if (!unitToDelete) return;
         setIsSubmitting(true);
+
+        if (currentUser?.isDemo) {
+            deleteDemoUnit(unitToDelete.id);
+            setGlobalMessage({ type: 'success', title: 'Sucesso (Demo)', message: `Unidade "${unitToDelete.name}" removida.` });
+            setUnitToDelete(null);
+            setIsSubmitting(false);
+            return;
+        }
+
+        if (!isFirebaseInitialized) {
+            setIsSubmitting(false);
+            return;
+        }
+
         try {
             await deleteDoc(doc(db, unitCollectionPath, unitToDelete.id));
             setGlobalMessage({ type: 'success', title: 'Sucesso', message: `Unidade "${unitToDelete.name}" removida.` });
@@ -3061,9 +3633,9 @@ const UnitManagement = () => {
     );
 };
 
-// --- Componente de Gerenciamento de Mensagens (Reutilizável) ---
-const GlobalMessagesManager = ({ role }) => {
-    const { user: currentUser, db, globalMessages } = useAuthContext();
+// Componente de Gerenciamento de Mensagens
+const GlobalMessagesManager = () => {
+    const { user: currentUser, db, globalMessages, addDemoMessage, deleteDemoMessage } = useAuthContext();
     const { setMessage: setGlobalMessage } = useGlobalMessage();
     const [message, setMessage] = useState('');
     const [loading, setLoading] = useState(false);
@@ -3072,15 +3644,33 @@ const GlobalMessagesManager = ({ role }) => {
 
     const handleSendMessage = async (e) => {
         e.preventDefault();
-        if (!message.trim() || !isFirebaseInitialized) return;
+        if (!message.trim()) return;
         setLoading(true);
+
+        if (currentUser?.isDemo) {
+            addDemoMessage({
+                text: message,
+                senderName: currentUser.nome,
+                senderRole: currentUser.role,
+            });
+            setGlobalMessage({ type: 'success', title: 'Mensagem Enviada (Demo)', message: 'Sua mensagem foi enviada no modo demonstração.' });
+            setMessage('');
+            setLoading(false);
+            return;
+        }
+
+        if (!isFirebaseInitialized) {
+            setLoading(false);
+            return;
+        }
+
         try {
             await addDoc(collection(db, messagesCollectionPath), {
                 text: message,
                 senderName: currentUser.nome,
                 senderRole: currentUser.role,
                 createdAt: new Date(),
-                readBy: {}, // Inicia campo de leituras
+                readBy: {},
             });
             setGlobalMessage({ type: 'success', title: 'Mensagem Enviada', message: 'Sua mensagem foi enviada para todos os usuários.' });
             setMessage('');
@@ -3093,6 +3683,12 @@ const GlobalMessagesManager = ({ role }) => {
 
     const handleDeleteMessage = async (messageId) => {
         if (!window.confirm("Tem certeza que deseja excluir esta mensagem global?")) return;
+
+        if (currentUser?.isDemo) {
+            deleteDemoMessage(messageId);
+            setGlobalMessage({ type: 'success', title: 'Sucesso (Demo)', message: 'Mensagem global excluída.' });
+            return;
+        }
 
         try {
             const msgRef = doc(db, messagesCollectionPath, messageId);
@@ -3171,7 +3767,7 @@ const RHAdminDashboard = () => {
     const { user, handleLogout } = useAuthContext();
     const [activeTab, setActiveTab] = useState('users');
     const roleMap = { 'servidor': 'Servidor', 'estagiario': 'Estagiário', 'gestor': 'Gestor', 'rh': 'RH/Admin' };
-    const [isProfileOpen, setIsProfileOpen] = useState(false); // <-- ADICIONE
+    const [isProfileOpen, setIsProfileOpen] = useState(false);
 
     return (
         <div className="p-4 md:p-8">
@@ -3183,11 +3779,6 @@ const RHAdminDashboard = () => {
                     </div>
                      <div className="flex items-center space-x-3 self-end sm:self-center">
                         <ThemeToggleButton />
-                        <button onClick={handleLogout} className="flex items-center text-sm font-medium text-red-600 hover:text-red-700 p-2 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30"><LogOut className="w-4 h-4 mr-1.5" /> Sair</button>
-                    </div>
-                </header>
-
-                    {/* --- 👇 COLE O BOTÃO DE PERFIL AQUI 👇 --- */}
                         <button 
                             onClick={() => setIsProfileOpen(true)}
                             className="p-2 rounded-full bg-slate-200 dark:bg-gray-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-gray-700 transition-colors"
@@ -3199,7 +3790,9 @@ const RHAdminDashboard = () => {
                                 <UserCircle className="w-5 h-5" />
                             )}
                         </button>
-                        {/* --- 👆 FIM DO BOTÃO 👆 --- */}
+                        <button onClick={handleLogout} className="flex items-center text-sm font-medium text-red-600 hover:text-red-700 p-2 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30"><LogOut className="w-4 h-4 mr-1.5" /> Sair</button>
+                    </div>
+                </header>
 
                 <div className="border-b mb-6 dark:border-gray-800">
                     <nav className="flex space-x-2">
@@ -3213,12 +3806,71 @@ const RHAdminDashboard = () => {
                 {activeTab === 'units' && <UnitManagement />}
                 {activeTab === 'messages' && <GlobalMessagesManager role="rh" />}
 
-                {/* 👇 COLE AQUI O MODAL DE PERFIL 👇 */}
                 <ProfileModal 
                     isOpen={isProfileOpen} 
                     onClose={() => setIsProfileOpen(false)} 
                 />
-                {/* 👆 FIM DA ADIÇÃO 👆 */}
+            </div>
+        </div>
+    );
+};
+
+const DemoTopBanner = () => {
+    const { user, handleLoginDemo, handleLogout } = useAuthContext();
+    if (!user?.isDemo) return null;
+
+    const demoProfiles = [
+        { key: 'servidor', label: 'Servidor', icon: User },
+        { key: 'estagiario', label: 'Estagiário', icon: GraduationCap },
+        { key: 'gestor', label: 'Gestor', icon: Briefcase },
+        { key: 'rh', label: 'RH / Admin', icon: ShieldCheck },
+    ];
+
+    return (
+        <div className="sticky top-0 z-40 bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white px-4 py-2 shadow-md flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/40">
+            <div className="flex items-center space-x-2">
+                <div className="p-1 rounded bg-white/20">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-200 animate-pulse" />
+                </div>
+                <div className="text-xs">
+                    <span className="font-bold tracking-wide uppercase mr-1 text-[11px]">Modo Demonstração:</span>
+                    <span className="bg-black/20 px-2 py-0.5 rounded font-medium text-amber-100">
+                        {user.nome} ({user.role})
+                    </span>
+                </div>
+            </div>
+
+            <div className="flex items-center flex-wrap gap-1.5 text-xs">
+                <span className="text-amber-100 text-[11px] hidden sm:inline mr-1">Alternar perfil:</span>
+                {demoProfiles.map((p) => {
+                    const Icon = p.icon;
+                    const isActive = user.role === p.key;
+                    return (
+                        <button
+                            key={p.key}
+                            type="button"
+                            onClick={() => handleLoginDemo(p.key)}
+                            className={`flex items-center px-2 py-1 rounded transition text-xs font-semibold ${
+                                isActive
+                                    ? 'bg-white text-orange-700 shadow-sm ring-2 ring-white/60'
+                                    : 'bg-white/20 hover:bg-white/30 text-white'
+                            }`}
+                        >
+                            <Icon className="w-3 h-3 mr-1" />
+                            {p.label}
+                        </button>
+                    );
+                })}
+
+                <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex items-center ml-2 px-2.5 py-1 rounded bg-black/30 hover:bg-black/40 text-amber-100 text-xs font-semibold transition"
+                    title="Sair do modo de demonstração"
+                >
+                    <LogOut className="w-3 h-3 mr-1" />
+                    Sair da Demo
+                </button>
             </div>
         </div>
     );
@@ -3236,7 +3888,7 @@ const Footer = () => {
 
 const AppContent = () => {
     const { user, role, isLoading, globalMessages, db } = useAuthContext();
-    const [authView, setAuthView] = useState('login'); // 'login', 'signup', or 'forgotPassword'
+    const [authView, setAuthView] = useState('login'); 
 
     const [newestMessage, setNewestMessage] = useState(null);
     const [isNewMessageModalOpen, setIsNewMessageModalOpen] = useState(false);
@@ -3265,15 +3917,18 @@ const AppContent = () => {
     const handleAcknowledgeMessage = async (messageId) => {
         if (!messageId || !user) return;
 
-        // Salva no localStorage (para o pop-up imediato)
         const timestamp = newestMessage.createdAt.toDate().getTime().toString();
         localStorage.setItem(`lastReadTimestamp_${user.uid}`, timestamp);
 
-        // Salva no Firestore (para o Admin/Gestor ver)
+        if (user.isDemo || !isFirebaseInitialized) {
+            setIsNewMessageModalOpen(false);
+            setNewestMessage(null);
+            return;
+        }
+
         try {
             const msgRef = doc(db, `artifacts/${appId}/public/data/global_messages`, messageId);
             await updateDoc(msgRef, {
-                // Usamos a notação de ponto para atualizar um campo dentro de um map
                 [`readBy.${user.uid}`]: {
                     nome: user.nome,
                     matricula: user.matricula,
@@ -3281,7 +3936,7 @@ const AppContent = () => {
                 }
             });
         } catch (error) {
-            console.error("Erro ao marcar mensagem como cida:", error);
+            console.error("Erro ao marcar mensagem como lida:", error);
         }
 
         setIsNewMessageModalOpen(false);
@@ -3294,13 +3949,14 @@ const AppContent = () => {
 
     const dashboardMap = {
         servidor: <ServidorDashboard />,
-        estagiario: <ServidorDashboard />, // <-- ADICIONE ESTA LINHA
+        estagiario: <ServidorDashboard />,
         gestor: <GestorDashboard />,
         rh: <RHAdminDashboard />
     };
 
     return (
         <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-gray-950 text-slate-800 dark:text-slate-200 antialiased">
+            <DemoTopBanner />
             <main className={`flex-grow ${!user ? 'flex items-center justify-center p-4 bg-dots' : ''}`}>
                 {!user ? (
                     (() => {
@@ -3320,15 +3976,15 @@ const AppContent = () => {
 
                 <NewMessageModal 
                     isOpen={isNewMessageModalOpen}
-                    onClose={() => setIsNewMessageModalOpen(false)} // Fechar sem marcar como lido (pelo 'X')
+                    onClose={() => setIsNewMessageModalOpen(false)}
                     message={newestMessage}
-                    onAcknowledge={handleAcknowledgeMessage} // Clicar em "Entendido"
+                    onAcknowledge={handleAcknowledgeMessage}
                 />
             </main>
             <Footer />
         </div>
     );
-}
+};
 
 
 export default function App() {
