@@ -2707,6 +2707,14 @@ const GestorDashboard = () => {
                     <GlobalMessagesManager role="gestor" />
                 )}
 
+                {/* --- Modal de Edição de Ponto --- */}
+                <EditPointModal
+                    isOpen={!!editingPoint}
+                    onClose={() => setEditingPoint(null)}
+                    point={editingPoint}
+                    onSave={handleUpdatePointTime}
+                />
+
                 <FileViewerModal isOpen={!!viewingFile} onClose={() => setViewingFile(null)} fileUrl={viewingFile?.url} fileName={viewingFile?.name} />
                 <GlobalMessagesViewerModal 
                     isOpen={isNotificationListOpen} 
